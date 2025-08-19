@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Transfert - Pay My Buddy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <h1 class="logo">Pay My Buddy</h1>
+    <nav class="nav-links">
+      <a href="/transfert" class="active">Transférer</a>
+      <a href="/profil">Profil</a>
+      <a href="/ajouter-relation">Ajouter relation</a>
+      <a href="/logout">Se déconnecter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="transfer-container">
+    <h2>Faire un transfert</h2>
+
+    <form method="post" action="/transfert" class="transfer-form">
+      <div class="form-row">
+        <select name="destinataireEmail" required>
+          <option value="" disabled selected>Sélectionner une relation</option>
+          <option th:each="contact : ${contacts}"
+                  th:value="${contact.email}"
+                  th:text="${contact.username + ' (' + contact.email + ')'}">
+          </option>
+        </select>
+
+        <input type="text" name="description" placeholder="Description" required>
+
+        <div class="montant-group">
+          <input type="number" name="montant" id="montant" min="0.1" step="1" value="0" required>
+          <div class="buttons">
+            <button type="button" onclick="document.getElementById('montant').stepUp()">▲</button>
+            <button type="button" onclick="document.getElementById('montant').stepDown()">▼</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Payer</button>
+      </div>
+    </form>
+
+    <h3>Mes Transactions :</h3>
+    <table class="transactions-table">
+      <thead>
+        <tr>
+          <th>Relations</th>
+          <th>Description</th>
+          <th>Montant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="tx : ${transactions}">
+          <td th:text="${tx.destinataire.username}"></td>
+          <td th:text="${tx.description}"></td>
+          <td th:text="${tx.montant + ' €'}"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>

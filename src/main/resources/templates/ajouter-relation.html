@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter relation</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+	
+<header>
+  <div class="navbar">
+    
+	<h1 class="logo">Pay My Buddy</h1>
+    <nav class="nav-links">
+      <a href="/transfert">Transférer</a>
+      <a href="/profil">Profil</a>
+      <a href="/ajouter-relation" class="active">Ajouter relation</a>
+      <a href="/logout">Se déconnecter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+    <div class="relation-container">
+        <h2>Chercher une relation</h2>
+        <form action="/ajouter" method="post" class="relation-form">
+			<!--<input type="hidden" name="_csrf" value="${_csrf.token}" />-->
+			<div class="input-group">
+            <input type="email" name="friendEmail" placeholder="Saisir une adresse mail" required>
+            <button type="submit" class="btn-ajouter">Ajouter</button>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

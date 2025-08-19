@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+	
+  <div class="login-container">
+    <div class="login-box">
+      <button class="logo-button">Pay My Buddy</button>
+
+      <!-- Affichage des messages d'erreur -->
+      <div th:if="${param.error}" class="error-message">
+        <p th:text="${param.error}">Erreur lors de l'inscription</p>
+      </div>
+	  
+
+      <!-- Affichage du message de succès -->
+      <div th:if="${param.success}" class="success-message">
+        <p>Inscription réussie ! Vous pouvez maintenant vous connecter.</p>
+      </div>
+
+	  
+      <!-- Formulaire d'inscription -->
+      <form class="login-form" action="/inscription" method="post">
+        
+
+        <input type="text" name="username" placeholder="Nom d’utilisateur" required>
+        <input type="text" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Mot de passe" required>
+
+        <button type="submit" class="submit-button">S'inscrire</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

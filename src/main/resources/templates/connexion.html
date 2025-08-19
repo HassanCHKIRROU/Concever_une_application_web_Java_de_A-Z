@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion - Pay My Buddy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <button class="logo-button">Pay My Buddy</button>
+
+      <!-- Affichage erreur connexion -->
+      <div th:if="${param.error}" class="error-message">
+        <p>Échec de connexion : email ou mot de passe incorrect</p>
+      </div>
+
+      <!-- Affichage message déconnexion -->
+      <div th:if="${param.logout}" class="success-message">
+        <p>Vous avez été déconnecté avec succès.</p>
+      </div>
+
+      <form class="login-form" th:action="@{/perform_login}" method="post">
+     
+        <input type="email" name="username" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Mot de passe" required>
+        <button type="submit" class="submit-button">Se connecter</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+
+
+<!--<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion - Pay My Buddy</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <button class="logo-button">Pay My Buddy</button>
+
+      <form class="login-form" action="/perform_login" method="post">
+       
+        <input type="hidden" name="_csrf" value="${_csrf.token}"/>
+
+        <input type="email" name="username" placeholder="Mail" required>
+        <input type="password" name="password" placeholder="Mot de passe" required>
+        <button type="submit" class="submit-button">Se connecter</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>-->
